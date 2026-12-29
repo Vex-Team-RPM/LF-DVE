@@ -1,0 +1,3 @@
+# Optional isolated environment for official third-party SOTA binaries
+pypatchworkpp==1.4.1
+dufomap==1.1.1

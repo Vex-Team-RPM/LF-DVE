@@ -1,0 +1,88 @@
+# Default LF-DVE parameters shared across 64-, 32-, and 16-beam evaluations.
+
+pipeline:
+  mode: causal          # causal: {-0.6, -0.3, 0.0} s; centered adds {+0.3, +0.6} s
+  spacing: 0.3          # time-based reference spacing (handles 10 Hz KITTI & 20 Hz nuScenes)
+  retention: 1.5
+  window_size: 5
+
+ug_seg:
+  min_range: 1.8
+  max_range: 80.0
+  sensor_height: 1.73
+  zone_radii: [1.8, 12.0, 24.0, 45.0, 80.0]
+  zone_rings: [3, 4, 4, 4]
+  zone_sectors: [16, 32, 48, 32]
+  min_pts_per_bin: 8
+  lpr_num: 12
+  th_seeds: 0.32
+  irw_iters: 3          # 1 unweighted pass + 2 Huber-reweighted passes
+  huber_delta: 0.06
+  uprightness_thr: 0.86
+  normal_smooth_weight: 0.85
+  mad_lambda: 1.8
+  sigma_0: 0.012
+  sigma_r: 0.001
+  beta_sigma: 1.5
+  th_dist_min: 0.06     # tighter than fixed 0.15-0.22 m cutoffs to limit obstacle-base leakage
+  th_dist_max: 0.11
+  th_below: 0.45
+  use_unsupervised_thr: true
+  fixed_th_dist: 0.22
+  pillar_width: 0.27
+  pillar_step: 0.045
+  max_seeds: 256
+
+sg_dmos:
+  rv_width: 1120
+  rv_height: 64
+  fov_up_deg: 3.0
+  fov_down_deg: -25.0
+  rv_t0: 0.14
+  rv_kd: 0.006
+  rv_k_alpha: 0.065
+  rv_cos_eps: 0.22      # floor prevents grazing-edge blow-up
+  rv_min_consistent_frames: 2
+  use_incidence_adapt: true
+  fixed_rv_tjump: 0.8
+  bev_r_min: 2.0
+  bev_r_max: 80.0
+  bev_n_r: 100
+  bev_n_theta: 180
+  vrhr_thr: 0.25
+  nor_kappa: 350.0
+  nor_min_expected: 1.0
+  nor_thr: 0.25
+  use_density_norm: true
+  fixed_cod_thr: 15.0
+  radius_alpha: 0.022
+  radius_min: 0.55
+  radius_max: 0.93
+  min_dyn_neighbors: 3
+  graph_sigma: 0.48
+  graph_mu: 0.85
+  graph_iters: 6
+  final_prob_thr: 0.48
+  use_graph_refinement: true
+
+velocity:
+  cluster_eps_base: 0.55
+  cluster_eps_slope: 0.014
+  cluster_min_pts: 5
+  max_cluster_extent: 16.0
+  max_assoc_dist: 3.5
+  max_missed_frames: 3
+  min_hits_confirm: 2
+  icp_max_iters: 12
+  icp_max_corr_dist: 2.5
+  icp_huber_delta: 0.25
+  degen_eta: 0.15       # regularizes weak tangential eigenvalues
+  vel_sigma_min: 0.35
+  vel_sigma_max: 6.0
+  pos_sigma_base: 0.35
+  process_acc_std: 2.5
+  use_adaptive_kf: true
+  ema_alpha: 0.35
+  method: Planar3DoF_RICP_DAAKF
+  fixed_vel_sigma: 1.0
+  sample_limit: 96

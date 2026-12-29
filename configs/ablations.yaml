@@ -1,0 +1,31 @@
+# Component ablation overrides corresponding to Table 7 in the paper.
+
+ground_ablations:
+  fixed_cutoff:
+    use_unsupervised_thr: false
+    fixed_th_dist: 0.22
+  no_normal_smooth:
+    normal_smooth_weight: 0.0
+
+mos_ablations:
+  fixed_rv_jump:
+    use_incidence_adapt: false
+    fixed_rv_tjump: 0.8
+  no_nor:
+    use_density_norm: false
+    fixed_cod_thr: 15.0
+  no_graph:
+    use_graph_refinement: false
+
+velocity_ablations:
+  spatial_ricp_ema:
+    method: RICP_EMA_MVDVE
+    ema_alpha: 0.35
+  planar_ricp_ema:
+    method: Planar3DoF_RICP_EMA
+    ema_alpha: 0.35
+  planar_ricp_fixed_kf:
+    method: Planar3DoF_RICP_FixedKF
+    fixed_vel_sigma: 1.0
+  planar_ricp_da_akf:
+    method: Planar3DoF_RICP_DAAKF
